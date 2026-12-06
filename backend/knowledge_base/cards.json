@@ -1,0 +1,222 @@
+[
+  {
+    "id": "sql-injection",
+    "name": "SQL Injection",
+    "cwe_id": "CWE-89",
+    "related_cwes": [],
+    "owasp": "A05:2025 Injection",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "User input is joined into an SQL query as plain text, so an attacker can change the meaning of the query and read, change or delete data.",
+    "red_flags": [
+      "String concatenation with + inside a query string",
+      "f-strings, .format() or % formatting used to build SQL",
+      "Template literals with ${...} inside SQL in JavaScript",
+      "A built string passed to execute() or query() instead of a query plus separate parameters"
+    ],
+    "bad_example": "cursor.execute('SELECT * FROM users WHERE id = ' + user_id)",
+    "fix": "Use parameterized queries: put placeholders (? or %s, depending on the database library) in the query and pass the values separately, so the database never treats input as SQL.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/89.html",
+      "https://owasp.org/Top10/2025/A05_2025-Injection/"
+    ]
+  },
+  {
+    "id": "xss",
+    "name": "Cross-Site Scripting (XSS)",
+    "cwe_id": "CWE-79",
+    "related_cwes": [],
+    "owasp": "A05:2025 Injection",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "User input is placed into a web page without escaping, so an attacker can make the victim's browser run the attacker's JavaScript.",
+    "red_flags": [
+      "A route that returns user input inside an HTML string built with + or an f-string",
+      "innerHTML or document.write used with user-controlled data",
+      "dangerouslySetInnerHTML in React with unsanitized data",
+      "Template output marked as safe (|safe, Markup()) on user data"
+    ],
+    "bad_example": "return '<h1>Hello ' + name + '</h1>'",
+    "fix": "Escape user data before putting it in HTML (html.escape in Python, or let the template engine auto-escape), use textContent instead of innerHTML, and sanitize any HTML you really must allow.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/79.html",
+      "https://owasp.org/Top10/2025/A05_2025-Injection/"
+    ]
+  },
+  {
+    "id": "command-injection",
+    "name": "OS Command Injection",
+    "cwe_id": "CWE-78",
+    "related_cwes": [],
+    "owasp": "A05:2025 Injection",
+    "languages": ["python", "javascript"],
+    "severity": "Critical",
+    "description": "User input is joined into a command that the server runs in a shell, so an attacker can add their own commands and run anything the server can run.",
+    "red_flags": [
+      "os.system() or os.popen() with a string built from input",
+      "subprocess calls with shell=True and user data",
+      "child_process.exec() in Node with input or template literals",
+      "Commands assembled with + or f-strings"
+    ],
+    "bad_example": "os.system('ping ' + host)",
+    "fix": "Use subprocess.run with a list of arguments and no shell, validate the input against an allowlist, and in Node use execFile or spawn with an argument array instead of exec.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/78.html",
+      "https://owasp.org/Top10/2025/A05_2025-Injection/"
+    ]
+  },
+  {
+    "id": "hardcoded-secrets",
+    "name": "Hard-coded Credentials",
+    "cwe_id": "CWE-798",
+    "related_cwes": ["CWE-259"],
+    "owasp": "A07:2025 Authentication Failures",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "A password, API key or token is typed directly into the source code, so anyone who can read the code or its Git history can use it.",
+    "red_flags": [
+      "Variables named api_key, secret, password or token assigned a string literal",
+      "Long random-looking strings, often starting with prefixes like sk-, AKIA or ghp_",
+      "Connection strings with a username and password inside",
+      "Secrets in config files that are committed to the repository"
+    ],
+    "bad_example": "API_KEY = 'sk-live-1234567890abcdef'",
+    "fix": "Load secrets from environment variables (for example a .env file read with python-dotenv and kept out of Git with .gitignore), and revoke and replace any key that was ever committed, because it stays in Git history.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/798.html",
+      "https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/"
+    ]
+  },
+  {
+    "id": "plaintext-passwords",
+    "name": "Plaintext or Weakly Hashed Passwords",
+    "cwe_id": "CWE-256",
+    "related_cwes": ["CWE-759", "CWE-916"],
+    "owasp": "A04:2025 Cryptographic Failures",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "Passwords are stored as readable text, or with a fast unsalted hash such as MD5 or SHA-256, so a leaked database exposes every user's password.",
+    "red_flags": [
+      "A password from the request saved directly into a database or file",
+      "hashlib.md5, hashlib.sha1 or hashlib.sha256 used on a password",
+      "Comparing a submitted password to a stored one with ==",
+      "A password column that holds readable text"
+    ],
+    "bad_example": "cursor.execute('INSERT INTO users (name, password) VALUES (?, ?)', (name, password))",
+    "fix": "Hash passwords with a slow, salted password-hashing function before storing them: Argon2, scrypt or PBKDF2 are preferred, and bcrypt is acceptable for existing systems (it only reads the first 72 bytes of input). Never use plain MD5 or SHA for passwords.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/256.html",
+      "https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/"
+    ]
+  },
+  {
+    "id": "path-traversal",
+    "name": "Path Traversal",
+    "cwe_id": "CWE-22",
+    "related_cwes": [],
+    "owasp": "A01:2025 Broken Access Control",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "A file path is built from user input, so an attacker can use ../ to escape the intended folder and read or overwrite other files on the server.",
+    "red_flags": [
+      "open(), send_file() or os.path.join() using a filename taken from the request",
+      "fs.readFile or res.sendFile in Node with a path from req.params or req.query",
+      "User-supplied filenames used without checking where the final path ends up",
+      "Defenses that only look for the text ../ in the input"
+    ],
+    "bad_example": "open('uploads/' + filename).read()",
+    "fix": "Resolve the final path with os.path.realpath, then check with os.path.commonpath that it is still inside the allowed base folder before opening it. In Node, use path.resolve and check that the result starts with the base directory.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/22.html",
+      "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/"
+    ]
+  },
+  {
+    "id": "broken-access-control-idor",
+    "name": "Broken Access Control (IDOR)",
+    "cwe_id": "CWE-639",
+    "related_cwes": ["CWE-862"],
+    "owasp": "A01:2025 Broken Access Control",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "The app checks that you are logged in but not that the record you ask for belongs to you, so changing an ID in the request shows or edits someone else's data.",
+    "red_flags": [
+      "A query that looks up a record only by an ID taken from the URL or request body",
+      "No comparison between the record's owner and the current user",
+      "Routes like /orders/{id} that require login but have no ownership check",
+      "Admin-only actions guarded only in the frontend"
+    ],
+    "bad_example": "cursor.execute('SELECT * FROM notes WHERE id = ?', (note_id,))",
+    "fix": "Add the owner to the query (AND owner_id = ?) using the logged-in user's id taken from the verified session or token, not from the request, and return 404 when nothing matches.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/639.html",
+      "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/"
+    ]
+  },
+  {
+    "id": "eval-injection",
+    "name": "Eval Injection",
+    "cwe_id": "CWE-95",
+    "related_cwes": [],
+    "owasp": "A05:2025 Injection",
+    "languages": ["python", "javascript"],
+    "severity": "Critical",
+    "description": "User-controlled text is run as code by eval() or exec(), so an attacker can run any Python or JavaScript they want on the server.",
+    "red_flags": [
+      "eval() or exec() called on a variable that comes from input",
+      "compile() used on user text",
+      "eval() or new Function(...) in JavaScript with request data",
+      "eval used to parse numbers, JSON or math expressions"
+    ],
+    "bad_example": "result = eval(user_expression)",
+    "fix": "Do not evaluate user text. Use ast.literal_eval for plain data like numbers and lists, json.loads for JSON, and an allowlist of operations (for example functions from the operator module) when you need a calculator.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/95.html",
+      "https://owasp.org/Top10/2025/A05_2025-Injection/"
+    ]
+  },
+  {
+    "id": "unsafe-deserialization",
+    "name": "Unsafe Deserialization (pickle)",
+    "cwe_id": "CWE-502",
+    "related_cwes": [],
+    "owasp": "A08:2025 Software or Data Integrity Failures",
+    "languages": ["python"],
+    "severity": "Critical",
+    "description": "Loading data with pickle from an untrusted source can run attacker-chosen code, because unpickling can call arbitrary functions while it rebuilds objects.",
+    "red_flags": [
+      "pickle.load or pickle.loads on uploaded files or request data",
+      "pickle used for sessions, cookies or caches that a user can touch",
+      "yaml.load with an unsafe loader instead of yaml.safe_load",
+      "Loading files from untrusted sources with a pickle-based format"
+    ],
+    "bad_example": "data = pickle.loads(request.data)",
+    "fix": "Never unpickle data you did not create. Use JSON (json.loads) and validate its shape, for example with Pydantic, and use yaml.safe_load for YAML.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/502.html",
+      "https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/"
+    ]
+  },
+  {
+    "id": "ssrf",
+    "name": "Server-Side Request Forgery (SSRF)",
+    "cwe_id": "CWE-918",
+    "related_cwes": [],
+    "owasp": "A01:2025 Broken Access Control",
+    "languages": ["python", "javascript"],
+    "severity": "High",
+    "description": "The server fetches a URL supplied by the user, so an attacker can make it request internal addresses such as localhost or a cloud metadata service and read the result.",
+    "red_flags": [
+      "requests.get, urlopen, httpx or fetch called with a URL taken from the request",
+      "No check of the URL's hostname or scheme before fetching",
+      "Redirects followed automatically",
+      "URL checks done with startswith or substring matching instead of parsing"
+    ],
+    "bad_example": "response = requests.get(url_from_user)",
+    "fix": "Parse the URL with urlparse, allow only https and a fixed allowlist of hostnames, set a timeout, turn off redirects (allow_redirects=False), and do not return raw internal responses to the user.",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/918.html",
+      "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/"
+    ]
+  }
+]
