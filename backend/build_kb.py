@@ -53,7 +53,7 @@ documents = []
 for card in cards:
     documents.append(card_to_document(card))
 
-vector_store = Chroma.from_documents(                   # embedding every document and store it
+vector_store = Chroma.from_documents(                   # building knowledge base and then      embedding every document and store it
     documents=documents,                                # the list of 10 Documents
     embedding=embeddings,                               # the Gemini translator
     collection_name="security_cards",                   # name of our group of vectors inside the database
