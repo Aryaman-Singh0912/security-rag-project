@@ -16,5 +16,5 @@ class Finding(BaseModel):
 
     fix: str = Field(description="A concrete suggestion for fixing it.")
 
-class Review(BaseModel):
+class ReviewSchema(BaseModel):
     findings: list[Finding] = Field(description="All real security problems found in the code. Use an empty list if the code has no problem that matches the provided cards.")

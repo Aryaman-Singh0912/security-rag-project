@@ -1,3 +1,5 @@
+#reads cards.json, turns each card into numbers, and saves them into chroma_db. you run it only when the cards change.
+
 import json
 from pathlib import Path
 from langchain_core.documents import Document
