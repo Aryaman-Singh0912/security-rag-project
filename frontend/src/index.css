@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+  The whole colour scheme lives here. Change a value once and every screen
+  follows. The three colours from the reference image are charcoal, gold and
+  dusty purple. The other values are lighter or darker versions of them,
+  added because plain dusty purple on charcoal is too dim to read as small
+  text (its contrast is about 2.3 to 1, and 4.5 to 1 is the usual minimum).
+
+  charcoal       page background
+  surface        a slightly lighter charcoal, used for the form and code lines
+  purple         borders and filled buttons
+  purple-bright  large headline text and line numbers
+  gold           main accent: primary buttons, links, headline
+  ink            main text colour (a very light purple-white)
+  muted          secondary text (a light dusty purple)
+*/
+@theme {
+  --color-charcoal: #2b2b2e;
+  --color-surface: #353539;
+  --color-purple: #6b5b7b;
+  --color-purple-bright: #8b7a9e;
+  --color-gold: #f2c14e;
+  --color-ink: #f3f0f7;
+  --color-muted: #b8b0c4;
+
+  --font-display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-charcoal);
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  /* Keyboard users need to see where they are. A thick gold outline is
+     visible on charcoal, on purple and on gold buttons. */
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/*
+  Printing is how "Save as PDF" works: the browser's print dialog can save
+  the page as a PDF. A dark page would waste ink and look wrong on paper, so
+  while printing everything turns black on white and the buttons disappear.
+*/
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+}

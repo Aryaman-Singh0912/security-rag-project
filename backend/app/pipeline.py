@@ -64,7 +64,7 @@ prompt = ChatPromptTemplate.from_messages([                                  # c
 
 MODEL_NAME = "gemini-3.1-flash-lite" 
 
-llm = ChatGoogleGenerativeAI(model=MODEL_NAME)           
+llm = ChatGoogleGenerativeAI(model=MODEL_NAME, max_retries = 1)           
 
 structured_llm = llm.with_structured_output(ReviewSchema)      # same Gemini, but now it must answer in the Review shape
 

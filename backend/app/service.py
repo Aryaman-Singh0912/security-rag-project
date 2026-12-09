@@ -61,6 +61,12 @@ def run_with_retry(chunk_text):
             time.sleep(wait)
             wait *= 2
 
+    # The loop above always returns a report or raises an error, as long as
+    # MAX_ATTEMPTS is at least 1. This line is only a safety net for the case
+    # where someone sets MAX_ATTEMPTS to 0 in config.py. It also tells the
+    # code checker that this function can never quietly return nothing.
+    raise ReviewError(BUSY_MESSAGE, 503)
+
 
 # The one function the API calls. Steps:
 #   1. Reject empty or oversized input.
@@ -116,7 +122,7 @@ def review_code(code):
             all_findings.append(finding)
 
     if len(skipped) == len(chunks):
-        raise last_error
+        raise last_error or ReviewError(BUSY_MESSAGE, 503)
 
     all_findings = sort_findings(all_findings)
     return {
