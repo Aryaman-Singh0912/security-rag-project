@@ -24,6 +24,11 @@
   --color-ink: #f3f0f7;
   --color-muted: #b8b0c4;
 
+  --color-severity-critical: #fa9095; /* soft red */
+  --color-severity-high: #f79b58;     /* orange */
+  --color-severity-medium: #e9ec72;   /* yellow */
+  --color-severity-low: #86d494;      /* green */
+
   --font-display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;

@@ -3,6 +3,15 @@ import FindingItem from "./FindingItem";
 import { exportMarkdown } from "../api";
 import { SEVERITIES, downloadTextFile, formatDate } from "../utils";
 
+// The colour of each count number. Each class is written out in full because
+// Tailwind only creates classes it can find as complete words in the files.
+const COUNT_COLORS = {
+  Critical: "text-severity-critical",
+  High: "text-severity-high",
+  Medium: "text-severity-medium",
+  Low: "text-severity-low",
+};
+
 // Shows one finished scan. "entry" is { id, source, createdAt, report }, the
 // same object that is stored in the history, so a report opened from the
 // history looks exactly like a fresh one.
@@ -63,19 +72,29 @@ export default function ReportView({ entry, onNewScan }) {
         </button>
       </div>
       {exportError && (
-        <p role="alert" className="no-print mt-4 border border-gold p-3 text-gold">
+        <p
+          role="alert"
+          className="no-print mt-4 border border-gold p-3 text-gold"
+        >
           {exportError}
         </p>
       )}
 
       {/* Counts per severity as one ruled strip. The outer top and left
           borders belong to the grid and the right and bottom borders belong
-          to each cell, which draws every line exactly once. */}
+          to each cell, which draws every line exactly once. A count above
+          zero takes its severity colour, a zero is dimmed. */}
       <dl className="mt-8 grid grid-cols-2 border-l border-t border-purple sm:grid-cols-4">
         {SEVERITIES.map((name) => (
           <div key={name} className="border-b border-r border-purple p-4">
             <dt className="text-muted">{name}</dt>
-            <dd className="font-display text-5xl text-gold">
+            <dd
+              className={`font-display text-5xl ${
+                (report.summary?.[name] ?? 0) > 0
+                  ? COUNT_COLORS[name]
+                  : "text-muted"
+              }`}
+            >
               {report.summary?.[name] ?? 0}
             </dd>
           </div>

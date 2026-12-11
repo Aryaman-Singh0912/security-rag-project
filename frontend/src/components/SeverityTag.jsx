@@ -1,13 +1,12 @@
-// A severity is always shown as a written word, and the style only adds to
+// A severity is always shown as a written word, and the colour only adds to
 // it. That way the meaning never depends on colour alone, which matters for
-// colour-blind readers and for black-and-white printing. Critical is the
-// only solid gold tag, High is outlined gold, Medium is outlined purple and
-// Low is outlined grey-purple.
+// colour-blind readers and for black-and-white printing.
 const STYLES = {
-  Critical: "border-gold bg-gold text-charcoal",
-  High: "border-gold text-gold",
-  Medium: "border-purple-bright text-ink",
-  Low: "border-muted text-muted",
+  Critical:
+    "border-severity-critical text-severity-critical bg-severity-critical/10",
+  High: "border-severity-high text-severity-high bg-severity-high/10",
+  Medium: "border-severity-medium text-severity-medium bg-severity-medium/10",
+  Low: "border-severity-low text-severity-low bg-severity-low/10",
 };
 
 export default function SeverityTag({ severity }) {
