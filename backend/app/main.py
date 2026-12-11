@@ -1,7 +1,7 @@
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
-
+from fastapi import Request
 from app.api_models import ExportRequest, ReviewRequest
 from app.config import ALLOWED_ORIGINS
 from app.errors import ReviewError
@@ -56,3 +56,12 @@ def review(body: ReviewRequest):
 @app.post("/api/export/markdown", response_class=PlainTextResponse)
 def export_markdown(report: ExportRequest):
     return report_to_markdown(report.model_dump())
+
+@app.get("/api/debug-ip")  # TEMPORARY, to measure Render's proxy headers
+def debug_ip(request: Request):
+    headers = request.headers
+    return {
+        "client_host": request.client.host if request.client else None,
+        "x_forwarded_for": ",".join(headers.getlist("x-forwarded-for")),
+        "cf_connecting_ip": headers.get("cf-connecting-ip"),
+    }

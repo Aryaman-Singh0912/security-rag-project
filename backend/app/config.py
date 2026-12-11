@@ -32,11 +32,27 @@ FIRST_WAIT_SECONDS = 2
 # free-tier requests-per-minute limit.
 PAUSE_BETWEEN_CHUNKS = 2
 
-# ---- Rate limiting (per visitor IP address) ------------------------------
-# These are placeholders. Check your real free-tier limits in Google AI
-# Studio, then set these so that a few full-size scans can't exhaust them.
+# ---- Rate limiting ---------------------------------------------------------
+# Free Gemini quota is shared by every visitor (about 500 requests a day), so
+# these limits protect everyone, not just the server.
+
+# Scans one visitor may start inside the window (here: 5 per hour).
 RATE_LIMIT_REQUESTS = 5
-RATE_LIMIT_WINDOW_SECONDS = 60
+RATE_LIMIT_WINDOW_SECONDS = 3600
+
+# Scans the whole server accepts in any rolling 24 hours. With a daily quota of
+# about 500 Gemini calls, 50 scans leaves room for about 10 calls per scan.
+GLOBAL_SCANS_PER_DAY = 50
+
+# Only one scan runs at a time, because one scan already uses most of the free
+# 15-requests-per-minute limit. If a scan seems stuck, its slot is given up
+# after this many seconds so the site cannot lock up forever.
+SCAN_SLOT_TIMEOUT_SECONDS = 300
+
+# How many proxies in front of the server we trust to add to X-Forwarded-For.
+# 0 means "ignore that header". On Render, set the real number as an
+# environment variable after measuring it with the /api/debug-ip route.
+TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "0"))
 
 # ---- GitHub fetching ------------------------------------------------------
 # Only these exact hostnames may ever be contacted. This list is the main
