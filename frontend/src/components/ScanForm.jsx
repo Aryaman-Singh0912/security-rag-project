@@ -93,7 +93,7 @@ export default function ScanForm({ loading, error, onSubmit, onShowSample }) {
               rows={14}
               spellCheck={false}
               placeholder="Paste your code here"
-              className="mt-2 w-full resize-y border border-purple bg-charcoal p-3 font-mono text-sm text-ink placeholder:text-muted"
+              className="mt-2 w-full resize-y border border-purple bg-charcoal p-3 font-mono text-xl text-ink placeholder:text-muted code-scroll"
             />
             <p className={`mt-2 text-sm ${tooLong ? "font-semibold text-gold" : "text-muted"}`}>
               {code.length.toLocaleString()} of {MAX_CODE_CHARS.toLocaleString()} characters

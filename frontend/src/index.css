@@ -88,3 +88,7 @@
     break-inside: avoid;
   }
 }
+
+.code-scroll {
+  scrollbar-color: #6b5b7b #2b2b2e; /* thumb colour (dusty purple), then track colour (charcoal) */
+}
