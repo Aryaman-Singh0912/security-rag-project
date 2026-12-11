@@ -10,7 +10,7 @@ load_dotenv()
 # ---- Input limits --------------------------------------------------------
 # The most code (in characters) we accept in one request. This protects your
 # Gemini quota and your server from someone pasting an enormous file.
-MAX_CODE_CHARS = 30_000
+MAX_CODE_CHARS = 10_000
 
 # Files longer than this many lines are split into pieces, and small pieces
 # are packed together until they reach about this size. Smaller pieces give
@@ -20,7 +20,7 @@ MAX_CHUNK_LINES = 30
 
 # The most pieces one request may be split into. Each piece costs one
 # embedding call and one Gemini call.
-MAX_CHUNKS = 12
+MAX_CHUNKS = 20
 
 # ---- Retry behaviour for temporary Gemini errors -------------------------
 # We try each piece up to MAX_ATTEMPTS times. The wait starts at

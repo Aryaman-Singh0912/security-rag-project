@@ -7,7 +7,7 @@ export const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 // Keep this number equal to MAX_CODE_CHARS in backend/app/config.py. The
 // backend is the one that really enforces it. The frontend copy only lets us
 // warn the person before they press the button.
-export const MAX_CODE_CHARS = 30000;
+export const MAX_CODE_CHARS = 10000;
 
 // A big file is reviewed piece by piece, so one scan can take a while. After
 // this many milliseconds we stop waiting and show an error.
